@@ -52,21 +52,23 @@ $lastReviews = getLatestReviews($pdo);
         <section id="highestRatedPerformances">
             <h2>Les performances les mieux notées</h2>
 
-            <?php foreach ($performances as $performance): ?>
-                <article class="performanceCard">
-                    <a href="/public/performance.php?id=<?= (int) $performance['id_role'] ?>">
-                        <img
-                            src="<?= htmlspecialchars($performance['photo'] ?? '') ?>"
-                            alt="Photo de <?= htmlspecialchars($performance['acteur']) ?>">
+            <div class="performancesList">
+                <?php foreach ($performances as $performance): ?>
+                    <article class="performanceCard">
+                        <a href="/public/performance.php?id=<?= (int) $performance['id_role'] ?>">
+                            <img
+                                src="<?= htmlspecialchars($performance['photo'] ?? "/public/images/icon_unknown.webp") ?>"
+                                alt="Photo de <?= htmlspecialchars($performance['acteur']) ?>">
 
-                        <h3><?= htmlspecialchars($performance['acteur']) ?></h3>
+                            <h3><?= htmlspecialchars($performance['acteur']) ?></h3>
 
-                        <p><?= htmlspecialchars($performance['titre']) ?> - <?= htmlspecialchars($performance['personnage']) ?></p>
+                            <p><?= htmlspecialchars($performance['titre']) ?> - <?= htmlspecialchars($performance['personnage']) ?></p>
 
-                        <p><span><?= htmlspecialchars($performance['score']) ?></span>popScore</p>
-                    </a>
-                </article>
-            <?php endforeach; ?>
+                            <p><span><?= htmlspecialchars($performance['score']) ?></span>popScore</p>
+                        </a>
+                    </article>
+                <?php endforeach; ?>
+            </div>
 
         </section>
 
@@ -75,55 +77,54 @@ $lastReviews = getLatestReviews($pdo);
 
             <?php foreach ($lastReviews as $review): ?>
                 <article class="reviewCard">
-                    <header class="reviewHeader">
-                        <?php if (!empty($review['photo_utilisateur'])): ?>
-                            <img
-                                class="avatar"
-                                src="<?= htmlspecialchars($review['photo_utilisateur']) ?>"
-                                alt="">
-                        <?php else: ?>
-                            <span class="avatar" aria-hidden="true">
-                                <?= htmlspecialchars(mb_strtoupper((mb_substr($review['utilisateur'], 0, 1)))) ?>
-                            </span>
-                        <?php endif; ?>
+                    <a href="/public/performance.php?id=<?= (int) $review['id_role'] ?>">
+                        <header class="reviewHeader">
+                            <?php if (!empty($review['photo_utilisateur'])): ?>
+                                <img
+                                    class="avatar"
+                                    src="<?= htmlspecialchars($review['photo_utilisateur']) ?>"
+                                    alt="">
+                            <?php else: ?>
+                                <span class="avatar" aria-hidden="true">
+                                    <?= htmlspecialchars(mb_strtoupper((mb_substr($review['utilisateur'], 0, 1)))) ?>
+                                </span>
+                            <?php endif; ?>
 
-                        <div>
-                            <p class="reviewAuthor"><?= htmlspecialchars($review['utilisateur']) ?></p>
-                            <time datetime="<?= htmlspecialchars($review['date_creation']) ?>">
-                                <?= htmlspecialchars(date('d.m.Y', strtotime($review['date_creation']))) ?>
-                            </time>
-                        </div>
-                    </header>
+                            <div>
+                                <p class="reviewAuthor"><?= htmlspecialchars($review['utilisateur']) ?></p>
+                                <time datetime="<?= htmlspecialchars($review['date_creation']) ?>">
+                                    <?= htmlspecialchars(date('d.m.Y', strtotime($review['date_creation']))) ?>
+                                </time>
+                            </div>
+                        </header>
 
-                    <p class="reviewRole">
-                        <strong><?= htmlspecialchars($review['nom']) ?></strong>
-                        dans le rôle de <?= htmlspecialchars($review['personnage']) ?><br>
-                        <?= htmlspecialchars($review['titre']) ?>
-                        <?php if ($review['date_sortie'] !== null): ?>
-                            (<?= (int) substr($review['date_sortie'], 0, 4) ?>)
-                        <?php endif; ?>
-                    </p>
-
-                    <p class="reviewRating">
-                        <?php for ($i = 1; $i <= 5; $i++): ?>
-                            <span class="<?= $i <= $review['note'] ? 'full' : 'empty' ?>" aria-hidden="true">🍿</span>
-                        <?php endfor; ?>
-                    </p>
-
-                    <?php if (!empty($review['commentaire'])): ?>
-                        <p class="reviewComment">
-                            <?= htmlspecialchars($review['commentaire']) ?>
+                        <p class="reviewRole">
+                            <strong><?= htmlspecialchars($review['nom']) ?></strong>
+                            dans le rôle de <?= htmlspecialchars($review['personnage']) ?><br>
+                            <?= htmlspecialchars($review['titre']) ?>
+                            <?php if ($review['date_sortie'] !== null): ?>
+                                (<?= (int) substr($review['date_sortie'], 0, 4) ?>)
+                            <?php endif; ?>
                         </p>
-                    <?php endif; ?>
 
+                        <p class="reviewRating">
+                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <span class="<?= $i <= $review['note'] ? 'full' : 'empty' ?>" aria-hidden="true">🍿</span>
+                            <?php endfor; ?>
+                        </p>
 
+                        <?php if (!empty($review['commentaire'])): ?>
+                            <p class="reviewComment">
+                                <?= htmlspecialchars($review['commentaire']) ?>
+                            </p>
+                        <?php endif; ?>
+                    </a>
                 </article>
             <?php endforeach; ?>
         </section>
     </main>
 
-    <footer></footer>
-
+    <?php render('footer', []); ?>
 </body>
 
 </html>

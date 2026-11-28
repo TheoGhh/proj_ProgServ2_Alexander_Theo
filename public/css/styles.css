@@ -76,7 +76,7 @@ body > header {
 
 #navigationSection ul li:hover,
 .connectionSection ul li:hover {
-	filter: brightness(0.9);
+	filter: brightness(0.85);
 }
 
 #navigationSection ul {
@@ -117,20 +117,33 @@ body > header {
 }
 
 /************************************************
+PIED DE PAGE (commun à toutes les pages)
+************************************************/
+
+body > footer {
+	padding: 1rem 16px;
+	font-size: 0.9rem;
+	text-align: center;
+}
+
+body > footer a {
+	color: var(--color-primary);
+}
+
+/************************************************
 PAGE ACCUEIL
 ************************************************/
 
 #introduction,
 #highestRatedPerformances,
 #lastReviews {
-	padding: 3rem max(16px, calc((100% - 1300px) / 2));
+	padding: 2rem max(16px, calc((100% - 1300px) / 2));
 }
 
 #introduction {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 3rem;
 }
 
 #introduction #hook {
@@ -156,7 +169,7 @@ PAGE ACCUEIL
 
 #introduction img {
 	flex-shrink: 0;
-	width: 200px;
+	width: 180px;
 }
 
 #introduction form {
@@ -206,41 +219,79 @@ PAGE ACCUEIL
 }
 
 #introduction button:hover {
-	filter: brightness(0.95);
-	transition: 0.4s;
+	filter: brightness(0.85);
 }
 
 /* --- Grilles de cartes --- */
 
 #highestRatedPerformances,
 #lastReviews {
-	display: grid;
-	gap: 2.25rem;
+	gap: 1.75rem 2.25rem;
 }
 
-#highestRatedPerformances {
-	grid-template-columns: repeat(4, 1fr);
+#lastReviews {
+	display: grid;
+}
+
+/* Rangée de cartes qui défile horizontalement */
+.performancesList {
+	display: flex;
+	gap: 2.25rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	padding-bottom: 1rem;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-primary) transparent;
+}
+
+/* Même style pour Safari, qui ne gère pas encore les deux propriétés ci-dessus */
+.performancesList::-webkit-scrollbar {
+	height: 6px;
+}
+
+.performancesList::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.performancesList::-webkit-scrollbar-thumb {
+	border-radius: 999px;
+	background-color: var(--color-primary);
 }
 
 #lastReviews {
 	grid-template-columns: repeat(3, 1fr);
 }
 
-/* Le titre de chaque section occupe toute la ligne */
+/* Titres des deux sections */
 #highestRatedPerformances h2,
 #lastReviews h2 {
-	grid-column: 1 / -1;
 	margin: 0;
 	font-size: 1.6rem;
 	font-weight: 800;
 }
 
+#highestRatedPerformances h2 {
+	margin-bottom: 1.75rem;
+}
+
+#lastReviews h2 {
+	margin-top: 1rem;
+	grid-column: 1 / -1;
+}
+
 /* --- Carte d'une performance --- */
 
 .performanceCard {
+	flex: 0 0 calc((100% - 3 * 2.25rem) / 4);
+	scroll-snap-align: start;
 	overflow: hidden;
 	border-radius: 16px;
 	background-color: var(--color-surface);
+	transition: filter 0.3s;
+}
+
+.performanceCard:hover {
+	filter: brightness(0.85);
 }
 
 .performanceCard a {
@@ -249,6 +300,7 @@ PAGE ACCUEIL
 	padding-bottom: 1rem;
 	color: inherit;
 	text-decoration: none;
+	transition: filter 0.3s;
 }
 
 .performanceCard img {
@@ -257,10 +309,6 @@ PAGE ACCUEIL
 	aspect-ratio: 1;
 	object-fit: cover;
 	background-color: var(--color-background-alt);
-}
-
-.performanceCard a:hover img {
-	opacity: 0.85;
 }
 
 .performanceCard h3 {
@@ -295,9 +343,22 @@ PAGE ACCUEIL
 }
 
 .reviewCard {
-	padding: 1.25rem;
 	border-radius: 16px;
 	background-color: var(--color-surface);
+	transition: filter 0.3s;
+}
+
+.reviewCard:hover {
+	filter: brightness(0.85);
+}
+
+.reviewCard a {
+	display: block;
+	height: 100%;
+	padding: 1.25rem;
+	border-radius: 16px;
+	color: inherit;
+	text-decoration: none;
 }
 
 .reviewHeader {
@@ -347,7 +408,7 @@ PAGE ACCUEIL
 }
 
 .reviewRating .empty {
-	opacity: 0.25;
+	opacity: 0.3;
 }
 
 .reviewComment {

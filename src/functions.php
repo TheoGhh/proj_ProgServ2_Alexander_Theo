@@ -28,8 +28,8 @@ function getTopPerformances(PDO $pdo): array {
         JOIN acteurs ON roles.id_acteur   = acteurs.id
         JOIN oeuvres ON roles.id_oeuvre   = oeuvres.id
         GROUP BY roles.id, acteurs.nom, acteurs.photo, oeuvres.titre, roles.personnage
-        ORDER BY score DESC
-        LIMIT 4";
+        ORDER BY AVG(critiques.note) DESC, COUNT(critiques.id) DESC, roles.id ASC
+        LIMIT 10";
 
     $stmt = $pdo->prepare($sql);
 
@@ -56,8 +56,8 @@ function getLatestReviews(PDO $pdo): array {
         JOIN roles        ON critiques.id_role        = roles.id
         JOIN acteurs      ON roles.id_acteur          = acteurs.id
         JOIN oeuvres      ON roles.id_oeuvre          = oeuvres.id
-        ORDER BY critiques.date_creation DESC
-        LIMIT 6";
+        ORDER BY critiques.date_creation DESC, critiques.id DESC
+        LIMIT 9";
 
     $stmt = $pdo->prepare($sql);
 
