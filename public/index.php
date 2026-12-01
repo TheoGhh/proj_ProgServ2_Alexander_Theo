@@ -4,6 +4,9 @@ require_once __DIR__ . '/../src/autoloader.php';
 require_once __DIR__ . '/../src/functions.php';
 
 use Database\Database;
+use I18n\Translator;
+
+$translator = new Translator();
 
 $database = new Database();
 $pdo = $database->getPdo();
@@ -50,7 +53,7 @@ $lastReviews = getLatestReviews($pdo);
         </section>
 
         <section id="highestRatedPerformances">
-            <h2>Les performances les mieux notées</h2>
+            <h2><?= htmlspecialchars(t('home.top_performances')) ?></h2> // test du changelement de langue
 
             <div class="performancesList">
                 <?php foreach ($performances as $performance): ?>

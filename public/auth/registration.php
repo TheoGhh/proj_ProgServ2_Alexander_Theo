@@ -5,6 +5,9 @@ require_once __DIR__ . '/../../src/functions.php';
 use Database\Database;
 use Users\User;
 use Users\UsersManager;
+use I18n\Translator;
+
+$translator = new Translator();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"] ?? '';
