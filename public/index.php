@@ -17,11 +17,11 @@ $lastReviews = getLatestReviews($pdo);
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($translator->getLanguage()) ?>">
 
 <?php render('head', [
-    'title' => "PopCorn | Acting Reviewer",
-    'description' => "PopCorn - Notez les performances des acteurs"
+    'title' => t('home.page_title'),
+    'description' => t('home.page_description')
 ]); ?>
 
 <body>
@@ -30,30 +30,29 @@ $lastReviews = getLatestReviews($pdo);
     <main>
         <section id="introduction">
             <div class="left">
-                <p id="hook">Critique de performance d'acteurs</p>
+                <p id="hook"><?= htmlspecialchars(t('home.hook')) ?></p>
                 <h1>
-                    On ne note pas les films.<br>
-                    On note ceux qui les jouent.
+                    <?= htmlspecialchars(t('home.title_line1')) ?><br>
+                    <?= htmlspecialchars(t('home.title_line2')) ?>
                 </h1>
                 <p>
-                    Brad Pitt était-il meilleur dans Fight Club ou dans Troie ?<br>
-                    Distribue tes pop-corns à chaque rôle et compare les
-                    performances d'un acteur d'un film ou d'une série à l'autre.
+                    <?= htmlspecialchars(t('home.intro_question')) ?><br>
+                    <?= htmlspecialchars(t('home.intro_text')) ?>
                 </p>
                 <search>
                     <form action="" method="get">
-                        <label for="searchBar">Rechercher un acteur ou une oeuvre</label>
+                        <label for="searchBar"><?= htmlspecialchars(t('search.label')) ?></label>
                         <input type="search" id="searchBar" name="searchBar">
-                        <button type="submit">Rechercher</button>
+                        <button type="submit"><?= htmlspecialchars(t('search.submit')) ?></button>
                     </form>
                 </search>
             </div>
 
-            <img src="/public/images/popcorn-graphic-clipart-design-free-png.webp" alt="popcorn">
+            <img src="/public/images/popcorn-graphic-clipart-design-free-png.webp" alt="<?= htmlspecialchars(t('home.image_alt')) ?>">
         </section>
 
         <section id="highestRatedPerformances">
-            <h2><?= htmlspecialchars(t('home.top_performances')) ?></h2> // test du changelement de langue
+            <h2><?= htmlspecialchars(t('home.top_performances')) ?></h2>
 
             <div class="performancesList">
                 <?php foreach ($performances as $performance): ?>
@@ -61,13 +60,13 @@ $lastReviews = getLatestReviews($pdo);
                         <a href="/public/performance.php?id=<?= (int) $performance['id_role'] ?>">
                             <img
                                 src="<?= htmlspecialchars($performance['photo'] ?? "/public/images/icon_unknown.webp") ?>"
-                                alt="Photo de <?= htmlspecialchars($performance['acteur']) ?>">
+                                alt="<?= htmlspecialchars(t('performance.photo_alt', ['actor' => $performance['acteur']])) ?>">
 
                             <h3><?= htmlspecialchars($performance['acteur']) ?></h3>
 
                             <p><?= htmlspecialchars($performance['titre']) ?> - <?= htmlspecialchars($performance['personnage']) ?></p>
 
-                            <p><span><?= htmlspecialchars($performance['score']) ?></span>popScore</p>
+                            <p><span><?= htmlspecialchars($performance['score']) ?></span><?= htmlspecialchars(t('performance.score')) ?></p>
                         </a>
                     </article>
                 <?php endforeach; ?>
@@ -76,7 +75,7 @@ $lastReviews = getLatestReviews($pdo);
         </section>
 
         <section id="lastReviews">
-            <h2>Dernières critiques</h2>
+            <h2><?= htmlspecialchars(t('home.latest_reviews')) ?></h2>
 
             <?php foreach ($lastReviews as $review): ?>
                 <article class="reviewCard">
@@ -96,14 +95,14 @@ $lastReviews = getLatestReviews($pdo);
                             <div>
                                 <p class="reviewAuthor"><?= htmlspecialchars($review['utilisateur']) ?></p>
                                 <time datetime="<?= htmlspecialchars($review['date_creation']) ?>">
-                                    <?= htmlspecialchars(date('d.m.Y', strtotime($review['date_creation']))) ?>
+                                    <?= htmlspecialchars(date(t('format.date'), strtotime($review['date_creation']))) ?>
                                 </time>
                             </div>
                         </header>
 
                         <p class="reviewRole">
                             <strong><?= htmlspecialchars($review['nom']) ?></strong>
-                            dans le rôle de <?= htmlspecialchars($review['personnage']) ?><br>
+                            <?= htmlspecialchars(t('review.as_character', ['character' => $review['personnage']])) ?><br>
                             <?= htmlspecialchars($review['titre']) ?>
                             <?php if ($review['date_sortie'] !== null): ?>
                                 (<?= (int) substr($review['date_sortie'], 0, 4) ?>)
