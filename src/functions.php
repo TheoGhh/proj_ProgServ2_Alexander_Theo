@@ -65,3 +65,9 @@ function getLatestReviews(PDO $pdo): array {
 
     return $stmt->fetchAll();
 }
+
+// t('nav.actors') au lieu de $translator->translate('nav.actors')
+function t(string $key, array $params = []): string {
+    global $translator;
+    return $translator->translate($key, $params);
+}
