@@ -48,7 +48,7 @@ $lastReviews = getLatestReviews($pdo);
                 </search>
             </div>
 
-            <img src="/public/images/popcorn-graphic-clipart-design-free-png.webp" alt="<?= htmlspecialchars(t('home.image_alt')) ?>">
+            <img src="/images/popcorn-graphic-clipart-design-free-png.webp" alt="<?= htmlspecialchars(t('home.image_alt')) ?>">
         </section>
 
         <section id="highestRatedPerformances">
@@ -57,9 +57,9 @@ $lastReviews = getLatestReviews($pdo);
             <div class="performancesList">
                 <?php foreach ($performances as $performance): ?>
                     <article class="performanceCard">
-                        <a href="/public/performance.php?id=<?= (int) $performance['id_role'] ?>">
+                        <a href="/performance.php?id=<?= (int) $performance['id_role'] ?>">
                             <img
-                                src="<?= htmlspecialchars($performance['photo'] ?? "/public/images/icon_unknown.webp") ?>"
+                                src="<?= htmlspecialchars($performance['photo'] ?? "/images/icon_unknown.webp") ?>"
                                 alt="<?= htmlspecialchars(t('performance.photo_alt', ['actor' => $performance['acteur']])) ?>">
 
                             <h3><?= htmlspecialchars($performance['acteur']) ?></h3>
@@ -79,7 +79,7 @@ $lastReviews = getLatestReviews($pdo);
 
             <?php foreach ($lastReviews as $review): ?>
                 <article class="reviewCard">
-                    <a href="/public/performance.php?id=<?= (int) $review['id_role'] ?>">
+                    <a href="/performance.php?id=<?= (int) $review['id_role'] ?>">
                         <header class="reviewHeader">
                             <?php if (!empty($review['photo_utilisateur'])): ?>
                                 <img

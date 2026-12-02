@@ -1,22 +1,22 @@
 <?php global $translator; ?>
 <header>
     <div id="navigationSection">
-        <a href="/public/index.php" class="logo"><span>PopCorn</span></a>
+        <a href="/index.php" class="logo"><span>PopCorn</span></a>
         <nav>
             <ul>
-                <li><a href="/public/actorsCatalog.php"><?= htmlspecialchars(t('nav.actors')) ?></a></li>
-                <li><a href="/public/filmsSeriesCatalog.php"><?= htmlspecialchars(t('nav.works')) ?></a></li>
+                <li><a href="/actorsCatalog.php"><?= htmlspecialchars(t('nav.actors')) ?></a></li>
+                <li><a href="/filmsSeriesCatalog.php"><?= htmlspecialchars(t('nav.works')) ?></a></li>
             </ul>
         </nav>
     </div>
 
     <div class="connectionSection">
         <ul>
-            <li><a href="/public/auth/login.php"><?= htmlspecialchars(t('nav.login')) ?></a></li>
-            <li><a href="/public/auth/registration.php"><?= htmlspecialchars(t('nav.register')) ?></a></li>
+            <li><a href="/auth/login.php"><?= htmlspecialchars(t('nav.login')) ?></a></li>
+            <li><a href="/auth/registration.php"><?= htmlspecialchars(t('nav.register')) ?></a></li>
         </ul>
 
-        <form action="/public/language.php" method="post">
+        <form action="/language.php" method="post">
             <input type="hidden" name="redirect" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
             <label for="language"><?= htmlspecialchars(t('language.label')) ?></label>
             <select name="language" id="language">

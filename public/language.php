@@ -12,9 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Retour sur la page d'origine, uniquement si c'est une page de notre site
-$redirect = $_POST['redirect'] ?? '/public/index.php';
+$redirect = $_POST['redirect'] ?? '/index.php';
 if (!str_starts_with($redirect, '/') || str_starts_with($redirect, '//')) {
-    $redirect = '/public/index.php';
+    $redirect = '/index.php';
 }
 
 header('Location: ' . $redirect);
