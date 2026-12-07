@@ -28,8 +28,8 @@ function getTopPerformances(PDO $pdo): array {
         JOIN acteurs ON roles.id_acteur   = acteurs.id
         JOIN oeuvres ON roles.id_oeuvre   = oeuvres.id
         GROUP BY roles.id, acteurs.nom, acteurs.photo, oeuvres.titre, roles.personnage
-        ORDER BY score DESC
-        LIMIT 4";
+        ORDER BY AVG(critiques.note) DESC, COUNT(critiques.id) DESC, roles.id ASC
+        LIMIT 10";
 
     $stmt = $pdo->prepare($sql);
 
@@ -41,12 +41,14 @@ function getTopPerformances(PDO $pdo): array {
 function getLatestReviews(PDO $pdo): array {
     $sql = "SELECT
             critiques.id as id_critique,
+            roles.id as id_role,
             utilisateurs.photo_utilisateur,
             utilisateurs.nom_utilisateur as utilisateur,
             critiques.date_creation,
             acteurs.nom,
             roles.personnage,
             oeuvres.titre,
+            oeuvres.date_sortie,
             critiques.note,
             critiques.commentaire
         FROM critiques
@@ -54,12 +56,18 @@ function getLatestReviews(PDO $pdo): array {
         JOIN roles        ON critiques.id_role        = roles.id
         JOIN acteurs      ON roles.id_acteur          = acteurs.id
         JOIN oeuvres      ON roles.id_oeuvre          = oeuvres.id
-        ORDER BY critiques.date_creation DESC
-        LIMIT 6";
+        ORDER BY critiques.date_creation DESC, critiques.id DESC
+        LIMIT 9";
 
     $stmt = $pdo->prepare($sql);
 
     $stmt->execute();
 
     return $stmt->fetchAll();
+}
+
+// t('nav.actors') au lieu de $translator->translate('nav.actors')
+function t(string $key, array $params = []): string {
+    global $translator;
+    return $translator->translate($key, $params);
 }

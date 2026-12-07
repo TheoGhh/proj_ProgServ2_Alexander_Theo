@@ -49,8 +49,7 @@ class User implements UserInterface {
 
         if ($length < self::USERNAME_MIN_LENGTH || $length > self::USERNAME_MAX_LENGTH) {
             throw new \InvalidArgumentException(
-                "Le nom d'utilisateur doit contenir entre " . self::USERNAME_MIN_LENGTH
-                    . " et " . self::USERNAME_MAX_LENGTH . " caractères."
+                'errors.username_length'
             );
         }
 
@@ -61,7 +60,7 @@ class User implements UserInterface {
         $email = trim($email);
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > self::EMAIL_MAX_LENGTH) {
-            throw new \InvalidArgumentException("L'adresse e-mail n'est pas valide.");
+            throw new \InvalidArgumentException('errors.email_invalid');
         }
 
         $this->email = $email;
@@ -70,7 +69,7 @@ class User implements UserInterface {
     public function setPassword(string $password): void {
         if (mb_strlen($password) < self::PASSWORD_MIN_LENGTH) {
             throw new \InvalidArgumentException(
-                "Le mot de passe doit contenir au moins " . self::PASSWORD_MIN_LENGTH . " caractères."
+                'errors.password_length'
             );
         }
 
