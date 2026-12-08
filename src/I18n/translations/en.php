@@ -8,8 +8,6 @@ return [
     'nav.works' => 'Movies & TV shows',
     'nav.login' => 'Log in',
     'nav.register' => 'Sign up',
-    'language.label' => 'Language',
-    'language.submit' => 'Change',
 
     // Footer
     'footer.made_by' => 'PopCorn — a project by Alexander and Théo for the course',
