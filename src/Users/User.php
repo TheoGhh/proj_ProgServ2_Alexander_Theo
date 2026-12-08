@@ -79,4 +79,8 @@ class User implements UserInterface {
     public function setPasswordHash(string $passwordHash): void {
         $this->passwordHash = $passwordHash;
     }
+
+    public function verifyPassword(string $password): bool {
+        return password_verify($password, $this->passwordHash);
+    }
 }

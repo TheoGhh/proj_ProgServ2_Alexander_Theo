@@ -13,4 +13,5 @@ interface UserInterface {
     public function setEmail(string $email): void;
     public function setPassword(string $password): void;
     public function setPasswordHash(string $passwordHash): void;
+    public function verifyPassword(string $password): bool;
 }

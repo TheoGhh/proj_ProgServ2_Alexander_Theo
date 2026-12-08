@@ -1,44 +1,44 @@
 <?php
+session_start();
+
 require_once __DIR__ . '/../../src/autoloader.php';
 require_once __DIR__ . '/../../src/functions.php';
 
 use Database\Database;
-use Users\User;
 use Users\UsersManager;
+use I18n\Translator;
+
+$translator = new Translator();
+
+if (isset($_SESSION['user_id'])) {
+    header('Location: /index.php');
+    exit;
+}
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST["username"] ?? '';
-    $email = $_POST["email"] ?? '';
+    $username = trim($_POST["username"] ?? '');
     $password = $_POST["password"] ?? '';
 
     $errors = [];
 
-    try {
-        $user = new User(null, $username, $email, $password);
-    } catch (InvalidArgumentException $e) {
-        $errors['form'] = $e->getMessage();
-    }
-
-    if (empty($errors)) {
-        $usersManager = new UsersManager(new Database());
-
-        if ($usersManager->isUsernameTaken($username)) {
-            $errors['username'] = "Ce nom d'utilisateur est déjà utilisé.";
-        }
-
-        if ($usersManager->isEmailTaken($email)) {
-            $errors['email'] = "Cette adresse e-mail est déjà utilisée.";
-        }
-    }
-
-    if (empty($errors)) {
+    if (empty($username) || empty($password)) {
+        $errors['required'] = 'errors.login_required';
+    } else {
         try {
-            $usersManager->addUser($user);
+            $usersManager = new UsersManager(new Database());
+            $user = $usersManager->getUserByUsername($username);
 
-            header('Location: ./registration.php?success=1');
-            exit;
+            if ($user && $user->verifyPassword($password)) {
+                $_SESSION['user_id'] = $user->getId();
+                $_SESSION['username'] = $user->getUsername();
+
+                header('Location: /index.php');
+                exit;
+            }
+
+            $errors['login'] = "errors.login_invalid";
         } catch (PDOException $e) {
-            $errors['form'] = "Une erreur est survenue lors de la création du compte utilisateur.";
+            $errors['exception'] = "errors.connection";
         }
     }
 }
@@ -48,8 +48,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="fr">
 
 <?php render('head', [
-    'title' => "Connexion | PopCorn",
-    'description' => "PopCorn - Connecte toi et partage toi aussi ton avis !"
+    'title' => "login.page_title",
+    'description' => "login.page_description"
 ]); ?>
 
 <body>
@@ -57,30 +57,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <main>
         <section class="formCard">
-            <h1>Se connecter</h1>
+            <h1><?= htmlspecialchars(t('login.title')) ?></h1>
 
             <?php if (!empty($errors)) { ?>
                 <div class="formErrors">
-                    <p>Le formulaire contient des erreurs :</p>
+                    <p><?= htmlspecialchars(t('errors.form_has_errors')) ?></p>
                     <ul>
                         <?php foreach ($errors as $error) { ?>
-                            <li><?= htmlspecialchars($error) ?></li>
+                            <li><?= htmlspecialchars(t($error)) ?></li>
                         <?php } ?>
                     </ul>
                 </div>
             <?php } ?>
 
             <?php if (isset($_GET['success'])) { ?>
-                <p class="formSuccess">Connexion réussie ! Bienvenue !</p>
+                <p class="formSuccess"><?= htmlspecialchars(t('login.success')) ?></p>
             <?php } else { ?>
                 <form action="./login.php" method="POST">
-                    <label for="username">Nom d'utilisateur | email</label>
-                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($username ?? ''); ?>" required minlength="<?= User::USERNAME_MIN_LENGTH ?>" maxlength="<?= User::EMAIL_MAX_LENGTH ?>">
+                    <label for="username"><?= htmlspecialchars(t('form.username')) ?></label>
+                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($username ?? ''); ?>" required>
 
-                    <label for="password">Mot de passe</label>
-                    <input type="password" id="password" name="password" required minlength="<?= User::PASSWORD_MIN_LENGTH ?>">
+                    <label for="password"><?= htmlspecialchars(t('form.password')) ?></label>
+                    <input type="password" id="password" name="password" required>
 
-                    <button type="submit">Se connecter</button>
+                    <button type="submit"><?= htmlspecialchars(t('login.submit')) ?></button>
                 </form>
             <?php } ?>
         </section>

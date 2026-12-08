@@ -25,13 +25,11 @@ class UsersManager implements UsersManagerInterface {
         return $row ? $this->createUserFromRow($row) : null;
     }
 
-    public function getUserByEmail(string $email): ?User {
-        $sql = "SELECT id, nom_utilisateur, email, mot_de_passe
-            FROM utilisateurs
-            WHERE email = :email";
+    public function getUserByUsername(string $username): ?User {
+        $sql = "SELECT * FROM utilisateurs WHERE nom_utilisateur = :username";
 
         $stmt = $this->database->getPdo()->prepare($sql);
-        $stmt->bindValue(':email', trim($email));
+        $stmt->bindValue(':username', trim($username));
         $stmt->execute();
 
         $row = $stmt->fetch();

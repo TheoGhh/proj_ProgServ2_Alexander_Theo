@@ -8,6 +8,8 @@ return [
     'nav.works' => 'Movies & TV shows',
     'nav.login' => 'Log in',
     'nav.register' => 'Sign up',
+    'nav.logout' => "Log out",
+    'nav.profile' => "My account",
     'language.label' => 'Language',
     'language.submit' => 'Change',
 
@@ -48,6 +50,17 @@ return [
     'registration.submit' => 'Create',
     'registration.success' => 'Your account has been created!',
 
+    // Login
+    'login.page_title' => 'Sign up | PopCorn',
+    'login.page_description' => 'PopCorn - Create an account and share your own opinion too!',
+    'login.title' => 'Log in to your account',
+    'login.submit' => 'Log in',
+    'login.success' => 'Login successful! Welcome!',
+
+    // My Profile
+    'myProfile.button' => 'Modify the profile',
+    'myProfile.my_reviews' => 'My reviews',
+
     // Errors
     'errors.form_has_errors' => 'The form contains errors:',
     'errors.username_length' => 'Your username must be between 3 and 30 characters long.',
@@ -56,4 +69,7 @@ return [
     'errors.username_taken' => 'This username is already taken.',
     'errors.email_taken' => 'This email address is already in use.',
     'errors.registration_failed' => 'An error occurred while creating your account.',
+    'errors.connection' => 'An error occured while connecting.',
+    'errors.login_required' => 'Username and password are required.',
+    'errors.login_invalid' => 'Incorrect username or password.',
 ];
