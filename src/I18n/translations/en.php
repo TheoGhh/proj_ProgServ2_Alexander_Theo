@@ -8,6 +8,8 @@ return [
     'nav.works' => 'Movies & TV shows',
     'nav.login' => 'Log in',
     'nav.register' => 'Sign up',
+    'nav.logout' => "Log out",
+    'nav.profile' => "My account",
 
     // Footer
     'footer.made_by' => 'PopCorn — a project by Alexander and Théo for the course',

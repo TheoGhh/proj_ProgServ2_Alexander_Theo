@@ -8,6 +8,8 @@ return [
     'nav.works' => 'Films & séries',
     'nav.login' => 'Connexion',
     'nav.register' => "S'inscrire",
+    'nav.logout' => "Se déconnecter",
+    'nav.profile' => "Mon compte",
 
     // Footer
     'footer.made_by' => 'PopCorn — projet réalisé par Alexander et Théo dans le cadre du cours',
@@ -52,6 +54,7 @@ return [
     'login.title' => 'Connexion à ton compte',
     'login.submit' => 'Se connecter',
     'login.success' => 'Connexion réussie ! Bienvenue !',
+
 
     // My Profile
     'myProfile.page_title' => 'Mon compte | PopCorn',
