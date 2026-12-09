@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 require_once __DIR__ . '/../../src/autoloader.php';
 require_once __DIR__ . '/../../src/functions.php';
 
@@ -6,6 +8,11 @@ use Database\Database;
 use Users\User;
 use Users\UsersManager;
 use I18n\Translator;
+
+if (isset($_SESSION['user_id'])) {
+    header('Location: /index.php');
+    exit;
+}
 
 $translator = new Translator();
 

@@ -46,6 +46,23 @@ return [
     'registration.submit' => 'Create',
     'registration.success' => 'Your account has been created!',
 
+    // Login
+    'login.page_title' => 'Sign up | PopCorn',
+    'login.page_description' => 'PopCorn - Create an account and share your own opinion too!',
+    'login.title' => 'Log in to your account',
+    'login.submit' => 'Log in',
+    'login.success' => 'Login successful! Welcome!',
+
+    // My Profile
+    'myProfile.page_title' => 'My account | PopCorn',
+    'myProfile.page_description' => 'PopCorn - Check your own account !',
+    'myProfile.button' => 'Modify the profile',
+    'myProfile.member_since' => 'Member since the {date}',
+    'myProfile.reviews_count' => '{count} review(s)',
+    'myProfile.modified_on' => 'modified the {date}',
+    'myProfile.my_reviews' => 'My reviews',
+    'myProfile.no_reviews' => "You have published not any reviews yet.",
+
     // Errors
     'errors.form_has_errors' => 'The form contains errors:',
     'errors.username_length' => 'Your username must be between 3 and 30 characters long.',
@@ -54,4 +71,7 @@ return [
     'errors.username_taken' => 'This username is already taken.',
     'errors.email_taken' => 'This email address is already in use.',
     'errors.registration_failed' => 'An error occurred while creating your account.',
+    'errors.connection' => 'An error occured while connecting.',
+    'errors.login_required' => 'Username and password are required.',
+    'errors.login_invalid' => 'Incorrect username or password.',
 ];

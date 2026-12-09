@@ -46,6 +46,23 @@ return [
     'registration.submit' => 'Créer',
     'registration.success' => 'Ton compte a bien été créé !',
 
+    // Login
+    'login.page_title' => 'Inscription | PopCorn',
+    'login.page_description' => 'PopCorn - Crée un compte et partage toi aussi ton avis !',
+    'login.title' => 'Connexion à ton compte',
+    'login.submit' => 'Se connecter',
+    'login.success' => 'Connexion réussie ! Bienvenue !',
+
+    // My Profile
+    'myProfile.page_title' => 'Mon compte | PopCorn',
+    'myProfile.page_description' => 'PopCorn - Check ton propre compte !',
+    'myProfile.button' => 'Modifier le profil',
+    'myProfile.member_since' => 'Membre depuis le {date}',
+    'myProfile.reviews_count' => '{count} critique(s) ',
+    'myProfile.modified_on' => 'modifiée le {date}',
+    'myProfile.my_reviews' => 'Mes critiques',
+    'myProfile.no_reviews' => "Tu n'as encore publié aucune critique.",
+
     // Erreurs
     'errors.form_has_errors' => 'Le formulaire contient des erreurs :',
     'errors.username_length' => "Le nom d'utilisateur doit contenir entre 3 et 30 caractères.",
@@ -54,4 +71,7 @@ return [
     'errors.username_taken' => "Ce nom d'utilisateur est déjà utilisé.",
     'errors.email_taken' => 'Cette adresse e-mail est déjà utilisée.',
     'errors.registration_failed' => 'Une erreur est survenue lors de la création du compte.',
+    'errors.connection' => 'Une erreur est survenue lors de la connexion.',
+    'errors.login_required' => 'Le nom d\'utilisateur et le mot de passe sont obligatoires.',
+    'errors.login_invalid' => 'Nom d\'utilisateur ou mot de passe incorrect.',
 ];
