@@ -58,8 +58,14 @@ return [
     'login.success' => 'Login successful! Welcome!',
 
     // My Profile
+    'myProfile.page_title' => 'My account | PopCorn',
+    'myProfile.page_description' => 'PopCorn - Check your own account !',
     'myProfile.button' => 'Modify the profile',
+    'myProfile.member_since' => 'Member since the {date}',
+    'myProfile.reviews_count' => '{count} review(s)',
+    'myProfile.modified_on' => 'modified the {date}',
     'myProfile.my_reviews' => 'My reviews',
+    'myProfile.no_reviews' => "You have published not any reviews yet.",
 
     // Errors
     'errors.form_has_errors' => 'The form contains errors:',

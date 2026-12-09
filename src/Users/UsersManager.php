@@ -12,7 +12,7 @@ class UsersManager implements UsersManagerInterface {
     }
 
     public function getUserById(int $id): ?User {
-        $sql = "SELECT id, nom_utilisateur, email, mot_de_passe
+        $sql = "SELECT *
             FROM utilisateurs
             WHERE id = :id";
 
@@ -88,6 +88,8 @@ class UsersManager implements UsersManagerInterface {
         $user = new User((int) $row['id'], $row['nom_utilisateur'], $row['email']);
 
         $user->setPasswordHash($row['mot_de_passe']);
+        $user->setPhoto($row['photo_utilisateur'] ?? null);
+        $user->setCreationDate($row['date_creation'] ?? null);
 
         return $user;
     }

@@ -9,6 +9,11 @@ use Users\User;
 use Users\UsersManager;
 use I18n\Translator;
 
+if (isset($_SESSION['user_id'])) {
+    header('Location: /index.php');
+    exit;
+}
+
 $translator = new Translator();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

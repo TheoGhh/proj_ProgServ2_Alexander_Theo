@@ -66,6 +66,32 @@ function getLatestReviews(PDO $pdo): array {
     return $stmt->fetchAll();
 }
 
+function getUserReviews(PDO $pdo, int $userId): array {
+    $sql = "SELECT
+    critiques.id,
+    roles.id,
+    acteurs.nom,
+    roles.personnage,
+    oeuvres.titre,
+    oeuvres.date_sortie,
+    critiques.date_creation,
+    critiques.date_modification,
+    critiques.note,
+    critiques.commentaire
+    FROM critiques
+    JOIN roles ON critiques.id_role = roles.id
+    JOIN acteurs ON roles.id_acteur = acteurs.id
+    JOIN oeuvres ON roles.id_oeuvre = oeuvres.id
+    WHERE critiques.id_utilisateur = :userId
+    ORDER BY critiques.date_creation DESC, critiques.id DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindValue(':userId', $userId);
+    $stmt->execute();
+
+    return $stmt->fetchAll();
+}
+
 // t('nav.actors') au lieu de $translator->translate('nav.actors')
 function t(string $key, array $params = []): string {
     global $translator;
