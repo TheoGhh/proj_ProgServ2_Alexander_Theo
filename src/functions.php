@@ -68,9 +68,9 @@ function getLatestReviews(PDO $pdo): array {
 
 function getUserReviews(PDO $pdo, int $userId): array {
     $sql = "SELECT
-    critiques.id,
-    roles.id,
-    acteurs.nom,
+    critiques.id AS id_critique,
+    roles.id AS id_role,
+    acteurs.nom AS acteur,
     roles.personnage,
     oeuvres.titre,
     oeuvres.date_sortie,

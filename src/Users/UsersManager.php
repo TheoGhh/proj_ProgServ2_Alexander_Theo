@@ -90,6 +90,7 @@ class UsersManager implements UsersManagerInterface {
         $user->setPasswordHash($row['mot_de_passe']);
         $user->setPhoto($row['photo_utilisateur'] ?? null);
         $user->setCreationDate($row['date_creation'] ?? null);
+        $user->setIsAdmin((bool) ($row['est_admin'] ?? false));
 
         return $user;
     }

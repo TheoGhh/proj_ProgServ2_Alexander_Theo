@@ -10,6 +10,7 @@ return [
     'nav.register' => 'Sign up',
     'nav.logout' => "Log out",
     'nav.profile' => "My account",
+    'nav.admin' => 'Admin',
 
     // Footer
     'footer.made_by' => 'PopCorn — a project by Alexander and Théo for the course',
@@ -64,6 +65,20 @@ return [
     'myProfile.modified_on' => 'modified the {date}',
     'myProfile.my_reviews' => 'My reviews',
     'myProfile.no_reviews' => "You have published not any reviews yet.",
+
+    // Admin
+    'admin.page_title' => 'Moderation | PopCorn',
+    'admin.title' => 'Review moderation',
+    'admin.forbidden' => 'Access denied: this page is for administrators only.',
+    'admin.deleted' => 'The review has been deleted.',
+    'admin.no_reviews' => 'No reviews have been published.',
+    'admin.author' => 'Author',
+    'admin.performance' => 'Performance',
+    'admin.rating' => 'Rating',
+    'admin.comment' => 'Comment',
+    'admin.date' => 'Date',
+    'admin.delete' => 'Delete',
+    'admin.confirm_delete' => 'Permanently delete this review?',
 
     // Errors
     'errors.form_has_errors' => 'The form contains errors:',

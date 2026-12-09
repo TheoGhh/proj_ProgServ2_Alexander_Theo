@@ -31,6 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($user && $user->verifyPassword($password)) {
                 $_SESSION['user_id'] = $user->getId();
                 $_SESSION['username'] = $user->getUsername();
+                $_SESSION['is_admin'] = $user->isAdmin();
 
                 header('Location: /index.php');
                 exit;

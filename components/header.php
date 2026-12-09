@@ -15,6 +15,9 @@
             <?php if (isset($_SESSION['user_id'])) { ?>
                 <li><a href="/auth/logout.php"><?= htmlspecialchars(t('nav.logout')) ?></a></li>
                 <li><a href="/auth/myProfile.php"><?= htmlspecialchars(t('nav.profile')) ?></a></li>
+                <?php if (!empty($_SESSION['is_admin'])) { ?>
+                    <li><a href="/admin/reviews.php"><?= htmlspecialchars(t('nav.admin')) ?></a></li>
+                <?php } ?>
             <?php } else { ?>
                 <li><a href="/auth/login.php"><?= htmlspecialchars(t('nav.login')) ?></a></li>
                 <li><a href="/auth/registration.php"><?= htmlspecialchars(t('nav.register')) ?></a></li>

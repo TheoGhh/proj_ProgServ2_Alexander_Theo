@@ -10,6 +10,7 @@ return [
     'nav.register' => "S'inscrire",
     'nav.logout' => "Se déconnecter",
     'nav.profile' => "Mon compte",
+    'nav.admin' => 'Administration',
 
     // Footer
     'footer.made_by' => 'PopCorn — projet réalisé par Alexander et Théo dans le cadre du cours',
@@ -55,7 +56,6 @@ return [
     'login.submit' => 'Se connecter',
     'login.success' => 'Connexion réussie ! Bienvenue !',
 
-
     // My Profile
     'myProfile.page_title' => 'Mon compte | PopCorn',
     'myProfile.page_description' => 'PopCorn - Check ton propre compte !',
@@ -65,6 +65,20 @@ return [
     'myProfile.modified_on' => 'modifiée le {date}',
     'myProfile.my_reviews' => 'Mes critiques',
     'myProfile.no_reviews' => "Tu n'as encore publié aucune critique.",
+
+    // Admin
+    'admin.page_title' => 'Modération | PopCorn',
+    'admin.title' => 'Modération des critiques',
+    'admin.forbidden' => "Accès refusé : cette page est réservée aux administrateurs.",
+    'admin.deleted' => 'La critique a été supprimée.',
+    'admin.no_reviews' => "Aucune critique n'a été publiée.",
+    'admin.author' => 'Auteur',
+    'admin.performance' => 'Performance',
+    'admin.rating' => 'Note',
+    'admin.comment' => 'Commentaire',
+    'admin.date' => 'Date',
+    'admin.delete' => 'Supprimer',
+    'admin.confirm_delete' => 'Supprimer définitivement cette critique ?',
 
     // Erreurs
     'errors.form_has_errors' => 'Le formulaire contient des erreurs :',

@@ -14,6 +14,7 @@ class User implements UserInterface {
     private string $passwordHash = '';
     private ?string $photo = null;
     private ?string $creationDate = null;
+    private bool $isAdmin = false;
 
     public function __construct(?int $id, string $username, string $email, ?string $password = null) {
         $this->id = $id;
@@ -47,6 +48,10 @@ class User implements UserInterface {
 
     public function getCreationDate(): ?string {
         return $this->creationDate;
+    }
+
+    public function isAdmin(): bool {
+        return $this->isAdmin;
     }
 
     public function setId(int $id): void {
@@ -96,6 +101,10 @@ class User implements UserInterface {
 
     public function setCreationDate(?string $creationDate): void {
         $this->creationDate = $creationDate;
+    }
+
+    public function setIsAdmin(bool $isAdmin): void {
+        $this->isAdmin = $isAdmin;
     }
 
     public function verifyPassword(string $password): bool {
