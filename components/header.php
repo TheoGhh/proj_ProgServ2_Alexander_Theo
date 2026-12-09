@@ -21,14 +21,10 @@
             <?php } ?>
         </ul>
 
-        <form action="/language.php" method="post">
+        <form action="/language.php" method="post" class="languageSwitch">
             <input type="hidden" name="redirect" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
-            <label for="language"><?= htmlspecialchars(t('language.label')) ?></label>
-            <select name="language" id="language">
-                <option value="fr" <?= $translator->getLanguage() === 'fr' ? 'selected' : '' ?>>Français</option>
-                <option value="en" <?= $translator->getLanguage() === 'en' ? 'selected' : '' ?>>English</option>
-            </select>
-            <button type="submit"><?= htmlspecialchars(t('language.submit')) ?></button>
+            <button type="submit" name="language" value="fr" lang="fr" <?= $translator->getLanguage() === 'fr' ? 'aria-current="true"' : '' ?>>FR</button>
+            <button type="submit" name="language" value="en" lang="en" <?= $translator->getLanguage() === 'en' ? 'aria-current="true"' : '' ?>>EN</button>
         </form>
     </div>
 </header>
