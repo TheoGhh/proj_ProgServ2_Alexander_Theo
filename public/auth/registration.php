@@ -8,6 +8,8 @@ use Database\Database;
 use Users\User;
 use Users\UsersManager;
 use I18n\Translator;
+use Mail\Mailer;
+
 
 if (isset($_SESSION['user_id'])) {
     header('Location: /index.php');
@@ -44,6 +46,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($errors)) {
         try {
             $usersManager->addUser($user);
+
+            // E-mail de bienvenue : un échec d'envoi ne doit pas bloquer l'inscription
+            try {
+                $mailer = new Mailer();
+                $mailer->send(
+                    $user->getEmail(),
+                    $user->getUsername(),
+                    t('mail.welcome.subject'),
+                    t('mail.welcome.html', ['username' => htmlspecialchars($user->getUsername())]),
+                    t('mail.welcome.text', ['username' => $user->getUsername()])
+                );
+            } catch (Exception $e) {
+                error_log("Envoi de l'e-mail de bienvenue impossible : " . $e->getMessage());
+            }
 
             header('Location: ./registration.php?success=1');
             exit;

@@ -91,4 +91,10 @@ return [
     'errors.connection' => 'Une erreur est survenue lors de la connexion.',
     'errors.login_required' => 'Le nom d\'utilisateur et le mot de passe sont obligatoires.',
     'errors.login_invalid' => 'Nom d\'utilisateur ou mot de passe incorrect.',
+
+
+    // E-mails
+    'mail.welcome.subject' => 'Bienvenue sur PopCorn !',
+    'mail.welcome.html' => '<p>Salut {username},</p><p>Ton compte PopCorn a bien été créé. Tu peux maintenant te connecter et noter les performances de tes acteurs préférés.</p><p>À bientôt sur PopCorn !</p>',
+    'mail.welcome.text' => "Salut {username},\n\nTon compte PopCorn a bien été créé. Tu peux maintenant te connecter et noter les performances de tes acteurs préférés.\n\nÀ bientôt sur PopCorn !",
 ];
