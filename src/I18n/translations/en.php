@@ -91,4 +91,10 @@ return [
     'errors.connection' => 'An error occured while connecting.',
     'errors.login_required' => 'Username and password are required.',
     'errors.login_invalid' => 'Incorrect username or password.',
+
+
+    // Emails
+    'mail.welcome.subject' => 'Welcome to PopCorn!',
+    'mail.welcome.html' => '<p>Hi {username},</p><p>Your PopCorn account has been created. You can now log in and rate the performances of your favourite actors.</p><p>See you soon on PopCorn!</p>',
+    'mail.welcome.text' => "Hi {username},\n\nYour PopCorn account has been created. You can now log in and rate the performances of your favourite actors.\n\nSee you soon on PopCorn!",
 ];
