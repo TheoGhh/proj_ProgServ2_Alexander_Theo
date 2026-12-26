@@ -255,6 +255,7 @@ INSERT INTO critiques (note, commentaire, date_creation, date_modification, id_r
 (4, 'La saison 1 n''est que le début de sa métamorphose.', '2026-11-06 10:00:00', NULL, @r_walter, @emma),
 -- Le narrateur : une critique, par l'administrateur
 (2, 'Effacé face à Tyler Durden, mais c''est le principe du rôle.', '2026-11-07 14:00:00', NULL, @r_narrateur, @admin);
+(5, '', '2026-10-09 13:00:00', NULL, @r_eleven, @admin);
 
 -- =========================================================================
 -- Pour SUPPRIMER ces données de test et recommencer, exécuter :
