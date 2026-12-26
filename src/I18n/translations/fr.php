@@ -13,8 +13,9 @@ return [
     'nav.admin' => 'Administration',
 
     // Footer
-    'footer.made_by' => 'PopCorn — projet réalisé par Alexander et Théo dans le cadre du cours',
+    'footer.made_by' => 'PopCorn - projet réalisé par Alexander Bouriot et Théo Ghaemmaghami dans le cadre du cours',
     'footer.at' => 'à la',
+    'footer.tmdb' => "Ce produit utilise l'API TMDB, mais n'est ni approuvé ni certifié par ",
 
     // Recherche
     'search.label' => 'Rechercher un acteur ou une œuvre',

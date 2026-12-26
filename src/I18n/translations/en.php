@@ -13,8 +13,9 @@ return [
     'nav.admin' => 'Admin',
 
     // Footer
-    'footer.made_by' => 'PopCorn — a project by Alexander and Théo for the course',
+    'footer.made_by' => 'PopCorn - a project by Alexander Bouriot and Théo Ghaemmaghami for the course',
     'footer.at' => 'at',
+    'footer.tmdb' => 'This product uses the TMDB API but is not endorsed or certified by ',
 
     // Search
     'search.label' => 'Search for an actor or a title',
