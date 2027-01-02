@@ -29,7 +29,7 @@ body {
 EN-TÊTE (commun à toutes les pages)
 ************************************************/
 
-body>header {
+body > header {
 	display: grid;
 	grid-template-columns: 1fr auto 1fr;
 	align-items: start;
@@ -149,13 +149,13 @@ body>header {
 PIED DE PAGE (commun à toutes les pages)
 ************************************************/
 
-body>footer {
+body > footer {
 	padding: 1rem 16px;
 	font-size: 0.9rem;
 	text-align: center;
 }
 
-body>footer a {
+body > footer a {
 	color: var(--color-primary);
 }
 
@@ -653,9 +653,154 @@ PAGE PROFIL
 	font-weight: 600;
 }
 
-@media (max-width: 700px) {
-	.profileCard {
-		flex-direction: column;
-		text-align: center;
-	}
+/************************************************
+PAGE CATALOGUE FILMS & SÉRIES
+************************************************/
+
+#worksCatalog {
+	padding: 2rem max(16px, calc((100% - 1300px) / 2));
+}
+
+#worksCatalog #hook {
+	margin: 0 0 0.5rem;
+	font-size: 1.6rem;
+	font-weight: 850;
+	color: var(--color-primary);
+}
+
+/* Titre à gauche, filtres à droite */
+#worksHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	margin-bottom: 2.5rem;
+}
+
+#worksHead h1 {
+	margin: 0;
+	font-size: clamp(2rem, 4.5vw, 3.4rem);
+	font-weight: 900;
+	line-height: 1.1;
+}
+
+/* --- Filtres --- */
+
+#types {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
+}
+
+#types a {
+	min-width: 8.5rem;
+	padding: 0.5rem 1.5rem;
+	border: 3px solid var(--color-primary);
+	border-radius: 999px;
+	font-size: 1.3rem;
+	font-weight: 800;
+	text-align: center;
+	color: var(--color-primary);
+	text-decoration: none;
+	transition: filter 0.3s;
+}
+
+#types a:hover {
+	filter: brightness(0.85);
+}
+
+/* Le filtre actif */
+#types a[aria-current="page"] {
+	color: var(--color-text-light);
+	background-color: var(--color-primary);
+}
+
+/* --- Grille des œuvres --- */
+
+.worksList {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 2.25rem;
+}
+
+.workCard {
+	position: relative;
+	overflow: hidden;
+	border-radius: 16px;
+	background-color: var(--color-surface);
+	transition: filter 0.3s;
+}
+
+.workCard:hover {
+	filter: brightness(0.85);
+}
+
+.workCard a {
+	display: block;
+	height: 100%;
+	padding-bottom: 1rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.workCard img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 14 / 15;
+	object-fit: cover;
+	background-color: var(--color-background-alt);
+}
+
+.workCard h2 {
+	margin: 0.9rem 1rem 0.4rem;
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.workCard p {
+	margin: 0 1rem;
+	font-size: 0.9rem;
+	font-weight: 800;
+}
+
+/* Étiquette « FILM » ou « SÉRIE » posée sur l'affiche */
+.workCard .workType {
+	position: absolute;
+	top: 0.5rem;
+	left: 0.5rem;
+	padding: 0.6rem 1rem;
+	border-radius: 999px;
+	font-size: 0.95rem;
+	font-weight: 800;
+	line-height: 1;
+	text-transform: uppercase;
+	color: var(--color-text-light);
+	background-color: var(--color-primary);
+}
+
+/* --- Pagination --- */
+
+.pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem 1.5rem;
+	margin-top: 3rem;
+	font-weight: 600;
+}
+
+.pagination a {
+	padding: 0.5rem 1.5rem;
+	border-radius: 999px;
+	font-weight: 800;
+	color: var(--color-text-light);
+	background-color: var(--color-primary);
+	text-decoration: none;
+	transition: filter 0.3s;
+}
+
+.pagination a:hover {
+	filter: brightness(0.85);
 }

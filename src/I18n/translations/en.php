@@ -80,6 +80,23 @@ return [
     'admin.delete' => 'Delete',
     'admin.confirm_delete' => 'Permanently delete this review?',
 
+    // Page catalog movies and series
+    'works.page_title' => 'Movies & Series | PopCorn',
+    'works.page_description' => 'Browse the movies and series on PopCorn.',
+    'works.hook' => 'Catalog',
+    'works.title_line' => 'Movies & series',
+    'works.filter_label' => 'Filter by type',
+    'works.typesAll' => 'All',
+    'works.typesMovies' => 'Movies',
+    'works.typesSeries' => 'Series',
+    'work.type_film' => 'Movie',
+    'work.type_serie' => 'Series',
+    'work.poster_alt' => 'Poster of {title}',
+    'pagination.label' => 'Catalogue pages',
+    'pagination.previous' => 'Previous',
+    'pagination.next' => 'Next',
+    'pagination.current' => 'Page {page} of {total}',
+
     // Errors
     'errors.form_has_errors' => 'The form contains errors:',
     'errors.username_length' => 'Your username must be between 3 and 30 characters long.',

@@ -5,7 +5,7 @@
         <nav>
             <ul>
                 <li><a href="/actorsCatalog.php"><?= htmlspecialchars(t('nav.actors')) ?></a></li>
-                <li><a href="/filmsSeriesCatalog.php"><?= htmlspecialchars(t('nav.works')) ?></a></li>
+                <li><a href="/worksCatalog.php"><?= htmlspecialchars(t('nav.works')) ?></a></li>
             </ul>
         </nav>
     </div>

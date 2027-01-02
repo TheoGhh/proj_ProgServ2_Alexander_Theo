@@ -80,6 +80,23 @@ return [
     'admin.delete' => 'Supprimer',
     'admin.confirm_delete' => 'Supprimer définitivement cette critique ?',
 
+    // Page catalogue films et séries
+    'works.page_title' => 'Films & séries | PopCorn',
+    'works.page_description' => 'Parcourez les films et séries de PopCorn.',
+    'works.hook' => 'Catalogue',
+    'works.title_line' => 'Films & séries',
+    'works.filter_label' => 'Filtrer par type',
+    'works.typesAll' => 'Tous',
+    'works.typesMovies' => 'Films',
+    'works.typesSeries' => 'Séries',
+    'work.type_film' => 'Film',
+    'work.type_serie' => 'Série',
+    'work.poster_alt' => 'Affiche de {title}',
+    'pagination.label' => 'Pages du catalogue',
+    'pagination.previous' => 'Précédent',
+    'pagination.next' => 'Suivant',
+    'pagination.current' => 'Page {page} sur {total}',
+
     // Erreurs
     'errors.form_has_errors' => 'Le formulaire contient des erreurs :',
     'errors.username_length' => "Le nom d'utilisateur doit contenir entre 3 et 30 caractères.",
@@ -91,7 +108,6 @@ return [
     'errors.connection' => 'Une erreur est survenue lors de la connexion.',
     'errors.login_required' => 'Le nom d\'utilisateur et le mot de passe sont obligatoires.',
     'errors.login_invalid' => 'Nom d\'utilisateur ou mot de passe incorrect.',
-
 
     // E-mails
     'mail.welcome.subject' => 'Bienvenue sur PopCorn !',
